@@ -173,7 +173,7 @@ body.menu-open #mmenu{opacity:1;visibility:visible;transition:opacity .5s var(--
 .plabel span{position:absolute;left:0;bottom:6px;translate:-50% 0;white-space:nowrap;padding:6px 10px;border-radius:8px;border:1px solid rgba(92,200,255,.4);background:rgba(2,6,15,.7);font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--ice)}
 .plabel span::after{content:"";position:absolute;left:50%;top:100%;width:1px;height:16px;background:rgba(92,200,255,.6)}
 .slabel{position:absolute;left:0;top:0;pointer-events:none;opacity:0;transition:opacity .5s;will-change:transform}
-.slabel span{position:absolute;translate:-50% 0;white-space:nowrap;font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ice);opacity:.9}
+.slabel span{position:absolute;translate:-50% 0;pointer-events:auto;cursor:pointer;padding:8px 10px;margin-top:-8px;white-space:nowrap;font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ice);opacity:.9}
 .stag{position:fixed;left:0;top:0;z-index:60;pointer-events:none;opacity:0;transition:opacity .3s;will-change:transform}
 .stag span{position:absolute;translate:-50% -50%;display:inline-flex;align-items:center;gap:10px;padding:11px 16px 11px 12px;border-radius:999px;white-space:nowrap;background:rgba(2,10,26,.85);border:1px solid rgba(92,200,255,.55);backdrop-filter:blur(10px);font-size:14px;box-shadow:0 10px 30px -8px rgba(0,129,255,.6)}
 .stag b{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--sky);color:#02101f;font-size:11px}
@@ -1930,7 +1930,8 @@ function screen(name, stage, invert, layout){
 screen('voice-hospital', 1, true, MOB ? { t: .29, lat: 1.6, up: 1.9, w: 2.4 } : { t: .272, lat: 5.4, up: -2.1, w: 4.4 });
 screen('drone-swarm', 3, false, MOB ? { t: .695, lat: 1.6, up: 1.9, w: 2.6 } : { t: .676, lat: 5.4, up: -2.1, w: 4.6 });
 const slabelHost = document.getElementById('slabels');
-screens.forEach(s => { const el = document.createElement('div'); el.className = 'slabel'; el.innerHTML = MOB ? `<span>▶ Tap to play</span>` : `<span>▶ ${s.title} · click to play</span>`; slabelHost.appendChild(el); s.label = el; });
+screens.forEach(s => { const el = document.createElement('div'); el.className = 'slabel'; el.innerHTML = MOB ? `<span>▶ Tap to play</span>` : `<span>▶ ${s.title} · click to play</span>`; slabelHost.appendChild(el); s.label = el;
+  el.firstChild.addEventListener('click', e => { e.stopPropagation(); if (+el.style.opacity > .3) playScreen(s); }); });
 
 /* =========================================================================
    POST-PROCESSING
