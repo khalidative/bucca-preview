@@ -3,7 +3,7 @@
 (function(){
   const L = document.getElementById('loader'); if (!L) return;
   const pct = document.getElementById('ldPct'), txt = document.getElementById('ltx'), t0 = performance.now(), REDUCE = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const MIN = REDUCE ? 0 : 1500;   // the count from 0 to 100 takes at least this long
+  const MIN = REDUCE ? 0 : 700;   // the count from 0 to 100 takes at least this long
   const STAGES = [[0, 'Connecting'], [.22, 'Loading styles'], [.45, 'Setting type'], [.68, 'Drawing the scene'], [.9, 'Almost there']];
   let p = 0, target = .08, label = null, shown = -1, last = performance.now();
   window.__load = (v, t) => { target = Math.max(target, v); if (t && t !== 'Ready') label = t; };
