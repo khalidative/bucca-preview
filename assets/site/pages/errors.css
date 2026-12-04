@@ -1,0 +1,50 @@
+/* Error pages (400, 401, 403, 404, 500, 502, 503): one family. The status code floats in an orbit of light; a beam sweeps through it.
+   Request errors are calm; server faults flicker like a weak signal. */
+.p-err .xe-hero{min-height:min(92vh,900px);align-items:center;padding:150px 0 80px}
+.p-err .xe-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
+.p-err .xe-hero h1{font-size:clamp(54px,7vw,116px)}
+.p-err .xe-chip{display:inline-flex;align-items:center;gap:10px;padding:8px 14px;border-radius:999px;border:1px solid rgba(92,200,255,.3);background:rgba(0,129,255,.1);color:var(--ice);margin-bottom:26px;font-size:11.5px}
+.p-err .xe-chip i{width:7px;height:7px;border-radius:50%;background:var(--sky);box-shadow:0 0 10px var(--sky);animation:xe-pulse 1.6s ease-in-out infinite}
+.p-err .xe-fault .xe-chip i{background:#ff9d6b;box-shadow:0 0 10px #ff9d6b}
+.p-err .xe-r{position:relative;aspect-ratio:1;width:min(100%,560px);justify-self:end;display:grid;place-items:center}
+.p-err .xe-r::before{content:"";position:absolute;inset:14%;border-radius:50%;background:radial-gradient(circle,rgba(0,129,255,.22),transparent 65%);filter:blur(10px);animation:xe-breathe 4s ease-in-out infinite}
+.p-err .xe-orbit{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.p-err .xe-orbit circle{fill:none}
+.p-err .xe-orbit .o1{stroke:rgba(234,241,255,.08);stroke-width:1}
+.p-err .xe-orbit .o2{stroke:rgba(92,200,255,.45);stroke-width:1.2;stroke-dasharray:.4 1.6;transform-origin:200px 200px;animation:xe-spin 40s linear infinite}
+.p-err .xe-orbit .o3{stroke:rgba(92,200,255,.14);stroke-width:1}
+.p-err .xe-sat{transform-origin:200px 200px;animation:xe-spin 9s linear infinite}
+.p-err .xe-sat circle{fill:#e8f6ff;filter:drop-shadow(0 0 6px #5CC8FF)}
+.p-err .xe-sat.s2{animation-duration:14s;animation-direction:reverse}
+.p-err .xe-sat.s2 circle{fill:var(--sky)}
+.p-err .xe-code{position:relative;font-family:var(--serif);font-size:clamp(130px,15vw,250px);line-height:.8;letter-spacing:-.03em;color:transparent;-webkit-text-stroke:1.3px rgba(92,200,255,.55)}
+.p-err .xe-code::after{content:attr(data-c);position:absolute;inset:0;-webkit-text-stroke:0;
+  background:linear-gradient(100deg,transparent 30%,#e3f4ff 46%,#5CC8FF 52%,transparent 68%) 0 0/250% 100% no-repeat;-webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:xe-beam 4.2s cubic-bezier(.6,.1,.3,1) infinite}
+.p-err .xe-fault .xe-code{animation:xe-flicker 5s steps(1) infinite}
+.p-err .xe-cap{position:absolute;bottom:17%;color:var(--dim);font-size:11px!important}
+.p-err .xe-tips{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.p-err .xe-tips > div{padding:28px;border-radius:22px;border:1px solid var(--line);background:rgba(4,9,22,.45)}
+.p-err .xe-tips .mono{color:var(--sky)}
+.p-err .xe-tips h3{font-family:var(--serif);font-weight:400;font-size:32px;line-height:1;margin:12px 0 10px}
+.p-err .xe-tips p{color:var(--mute)}
+.p-err .xe-tips a{color:var(--sky)}
+.p-err .xn-map{display:grid;grid-template-columns:repeat(4,1fr);gap:30px}
+.p-err .xn-map h2{color:var(--sky);font-weight:400;margin-bottom:14px}
+.p-err .xn-map ul{list-style:none;display:grid;gap:9px}
+.p-err .xn-map a{color:var(--mute);transition:color .25s}
+.p-err .xn-map a:hover{color:var(--ink)}
+@keyframes xe-spin{to{transform:rotate(360deg)}}
+@keyframes xe-pulse{0%,100%{opacity:1}50%{opacity:.35}}
+@keyframes xe-breathe{0%,100%{opacity:.7;transform:scale(.95)}50%{opacity:1;transform:scale(1.05)}}
+@keyframes xe-beam{0%{background-position:120% 0}60%,100%{background-position:-20% 0}}
+@keyframes xe-flicker{0%,100%{opacity:1}41%{opacity:.4}42%{opacity:1}43%{opacity:.6}44%{opacity:1}78%{opacity:.75}79%{opacity:1}}
+@media (prefers-reduced-motion:reduce){ .p-err *,.p-err .xe-r::before{animation:none!important} .p-err .xe-code::after{background-position:50% 0} }
+@media (max-width:899px){
+  .p-err .xe-hero{min-height:0;padding:120px 0 50px}
+  .p-err .xe-grid{grid-template-columns:1fr;gap:10px}
+  .p-err .xe-r{order:-1;width:min(78vw,340px);justify-self:start}
+  .p-err .xe-code{font-size:clamp(96px,26vw,150px)}
+  .p-err .xe-tips{grid-template-columns:1fr}
+  .p-err .xn-map{grid-template-columns:1fr 1fr;gap:30px 20px}
+}

@@ -1,0 +1,117 @@
+/* erp.html — interlocking module diagram with a transaction flowing through, tabbed module explorer, staged growth, bento, agent run, Q&A */
+.p-erp .er-hgrid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+.p-erp .er-vis{position:relative;padding:26px;border-radius:34px;border:1px solid rgba(92,200,255,.16);background:radial-gradient(closest-side,rgba(0,129,255,.14),transparent),rgba(3,8,20,.35)}
+.p-erp .er-svg{display:block;width:100%;height:auto}
+.p-erp .er-nub{fill:rgba(14,26,56,.9);stroke:rgba(92,200,255,.25);stroke-width:1}
+.p-erp .er-t rect{fill:rgba(8,16,36,.88);stroke:rgba(234,241,255,.12);stroke-width:1;transition:fill .5s,stroke .5s}
+.p-erp .er-t .er-n{font-family:var(--serif);font-size:25px;fill:rgba(234,241,255,.75);transition:fill .5s}
+.p-erp .er-t .er-n.c{font-size:28px;fill:var(--ink)}
+.p-erp .er-t .er-s{font-family:var(--mono);font-size:12px;letter-spacing:.12em;fill:var(--dim)}
+.p-erp .er-t.core rect{fill:rgba(0,129,255,.16);stroke:rgba(92,200,255,.55)}
+.p-erp .er-t.fl.on rect{fill:rgba(0,90,200,.28);stroke:var(--sky)}
+.p-erp .er-t.fl.on .er-n{fill:var(--ink)}
+.p-erp .er-t.fl.on .er-s{fill:var(--sky)}
+.p-erp .er-t.fl.now rect{fill:rgba(0,129,255,.42);filter:drop-shadow(0 0 18px rgba(92,200,255,.55))}
+.p-erp .er-path{fill:none;stroke:url(#erg);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;opacity:.9;filter:drop-shadow(0 0 6px rgba(92,200,255,.7))}
+.p-erp .er-spk{fill:none;stroke:rgba(92,200,255,.5);stroke-width:1.2;stroke-dasharray:3 5;opacity:.9;transition:opacity .4s}
+.p-erp .er-spk.off{opacity:0}
+.p-erp .er-tok{fill:#fff;filter:drop-shadow(0 0 10px #5CC8FF) drop-shadow(0 0 20px #0081FF)}
+.p-erp .er-htext .lede{margin-top:26px}
+.p-erp .er-log{margin-top:30px;border-radius:20px;border:1px solid var(--line);background:rgba(3,8,20,.55);padding:16px 18px}
+.p-erp .er-lh{display:flex;justify-content:space-between;color:var(--dim);font-size:10.5px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.p-erp .er-live{display:inline-flex;gap:7px;align-items:center;color:var(--mint)}
+.p-erp .er-live i{width:6px;height:6px;border-radius:50%;background:var(--mint);box-shadow:0 0 8px var(--mint)}
+.p-erp .er-log ol{list-style:none;display:grid}
+.p-erp .er-log li{display:grid;grid-template-columns:150px 1fr;gap:12px;padding:9px 0;border-bottom:1px solid rgba(234,241,255,.05);opacity:.22;transition:opacity .5s}
+.p-erp .er-log li:last-child{border-bottom:0}
+.p-erp .er-log li.on{opacity:1}
+.p-erp .er-log li .mono{font-size:10.5px;color:var(--sky);padding-top:3px}
+.p-erp .er-log li p{font-size:14.5px;color:var(--mute);line-height:1.45}
+.p-erp .er-htext .ctas{margin-top:28px}
+
+/* module explorer */
+.p-erp .er-tabs{display:grid;grid-template-columns:300px 1fr;gap:0;border-radius:30px;border:1px solid var(--line);overflow:hidden;background:linear-gradient(180deg,rgba(14,26,56,.42),rgba(4,9,22,.38))}
+.p-erp .er-tl{display:flex;flex-direction:column;padding:12px;border-right:1px solid var(--line);gap:2px}
+.p-erp .er-tl button{display:flex;gap:14px;align-items:baseline;text-align:left;padding:14px 16px;border-radius:14px;font-size:16.5px;color:var(--mute);transition:background .3s,color .3s}
+.p-erp .er-tl button .mono{font-size:10.5px;color:var(--dim)}
+.p-erp .er-tl button:hover{color:var(--ink);background:rgba(234,241,255,.03)}
+.p-erp .er-tl button.on{color:var(--ink);background:rgba(92,200,255,.1);box-shadow:inset 0 0 0 1px rgba(92,200,255,.3)}
+.p-erp .er-tl button.on .mono{color:var(--sky)}
+.p-erp .er-p{padding:46px 50px;min-height:100%}
+.p-erp .er-p[hidden]{display:none}
+.p-erp .er-pn{color:var(--sky);font-size:11px}
+.p-erp .er-p h3{font-family:var(--serif);font-weight:400;font-size:clamp(48px,5vw,76px);line-height:1;margin:14px 0 12px}
+.p-erp .er-pl{font-size:20px;color:var(--mute);max-width:560px}
+.p-erp .er-pg{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:40px;padding-top:28px;border-top:1px solid var(--line)}
+.p-erp .er-pg .mono{display:block;color:var(--dim);font-size:10.5px;margin-bottom:12px}
+.p-erp .er-pg p{color:var(--mute)}
+
+/* growth stages */
+.p-erp .er-ggrid{display:grid;grid-template-columns:1fr 1.1fr;gap:80px;align-items:center}
+.p-erp .er-gp{color:var(--mute);margin-top:24px;max-width:500px}
+.p-erp .er-stg{list-style:none;display:grid;gap:14px}
+.p-erp .er-stg li{padding:24px 26px;border-radius:22px;border:1px solid var(--line);background:rgba(4,9,22,.4)}
+.p-erp .er-stg .mono{color:var(--sky);font-size:11px}
+.p-erp .er-stg b{display:block;font-family:var(--serif);font-weight:400;font-size:30px;line-height:1.1;margin:6px 0 14px}
+.p-erp .er-bar{height:6px;border-radius:6px;background:rgba(234,241,255,.06);overflow:hidden}
+.p-erp .er-bar i{display:block;height:100%;width:var(--w);border-radius:6px;background:linear-gradient(90deg,var(--blue),var(--sky));box-shadow:0 0 14px rgba(92,200,255,.5)}
+.p-erp .er-stg p{color:var(--mute);font-size:15.5px;margin-top:12px}
+
+/* bento */
+.p-erp .er-bg{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+.p-erp .er-b{position:relative;padding:32px 30px;border-radius:26px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(14,26,56,.45),rgba(4,9,22,.4));display:flex;flex-direction:column;gap:10px;overflow:hidden}
+.p-erp .er-b > .mono{color:var(--sky);font-size:11px}
+.p-erp .er-b h3{font-family:var(--serif);font-weight:400;font-size:34px;line-height:1.04}
+.p-erp .er-b p{color:var(--mute);font-size:16px}
+.p-erp .er-b .sa-link{margin-top:auto;align-self:flex-start}
+.p-erp .b1{grid-column:span 4}
+.p-erp .b2{grid-column:span 2;grid-row:span 2}
+.p-erp .b3,.p-erp .b4{grid-column:span 2}
+.p-erp .b5{grid-column:span 6;flex-direction:row;align-items:baseline;gap:30px;flex-wrap:wrap}
+.p-erp .b5 h3{flex:1 1 380px}
+.p-erp .b5 p{flex:1 1 360px}
+.p-erp .er-spark{display:flex;align-items:flex-end;gap:8px;height:90px;margin-top:16px}
+.p-erp .er-spark i{flex:1;height:var(--h);border-radius:6px 6px 2px 2px;background:linear-gradient(180deg,var(--sky),rgba(0,129,255,.25))}
+.p-erp .er-fld{display:grid;gap:8px;margin-top:auto;padding-top:20px}
+.p-erp .er-fld span{padding:11px 14px;border-radius:12px;border:1px solid var(--line);font-size:14px;color:var(--mute);background:rgba(2,6,15,.4)}
+.p-erp .er-fld .lk{color:var(--dim);border-style:dashed;letter-spacing:.06em}
+
+/* agent run */
+.p-erp .er-agrid{display:grid;grid-template-columns:1fr 1.1fr;gap:70px;align-items:center}
+.p-erp .er-agt p{color:var(--mute);margin:24px 0 28px}
+.p-erp .er-run{position:relative;padding:24px 26px;border-radius:26px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(14,26,56,.5),rgba(4,9,22,.5))}
+.p-erp .er-rh{display:flex;justify-content:space-between;gap:10px;color:var(--dim);font-size:10.5px;padding-bottom:14px;border-bottom:1px solid var(--line);margin-right:130px}
+.p-erp .er-run ol{list-style:none}
+.p-erp .er-run li{display:flex;gap:16px;padding:14px 0;border-bottom:1px solid var(--line);color:var(--mute)}
+.p-erp .er-run li:last-child{border-bottom:0}
+.p-erp .er-run li b{width:16px;color:var(--sky);font-weight:400}
+.p-erp .er-run li.fl{color:var(--ink)}
+.p-erp .er-run li.wt b,.p-erp .er-run li.wt{color:var(--ice)}
+.p-erp .er-run li.ok,.p-erp .er-run li.ok b{color:var(--mint)}
+
+/* Q&A */
+.p-erp .er-qgrid{display:grid;grid-template-columns:.8fr 1.2fr;gap:70px;align-items:start}
+
+@media (max-width:1100px){
+  .p-erp .er-hgrid{gap:40px}
+  .p-erp .er-log li{grid-template-columns:1fr;gap:2px}
+}
+@media (max-width:899px){
+  .p-erp .er-hgrid{grid-template-columns:1fr;gap:34px}
+  .p-erp .er-htext{order:-1}
+  .p-erp .er-vis{padding:12px;border-radius:24px}
+  .p-erp .er-tabs{grid-template-columns:1fr}
+  .p-erp .er-tl{flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line);scrollbar-width:none}
+  .p-erp .er-tl::-webkit-scrollbar{display:none}
+  .p-erp .er-tl button{flex:none;font-size:15px;padding:11px 14px}
+  .p-erp .er-p{padding:28px 22px}
+  .p-erp .er-pl{font-size:17.5px}
+  .p-erp .er-pg{grid-template-columns:1fr;gap:22px}
+  .p-erp .er-ggrid,.p-erp .er-agrid,.p-erp .er-qgrid{grid-template-columns:1fr;gap:36px}
+  .p-erp .er-bg{grid-template-columns:1fr}
+  .p-erp .er-b{grid-column:auto!important;grid-row:auto!important;padding:26px 22px}
+  .p-erp .b5{flex-direction:column;gap:10px}
+  .p-erp .b5 h3,.p-erp .b5 p{flex:none}
+  .p-erp .er-run{padding:18px}
+  .p-erp .er-rh{margin-right:94px;flex-direction:column}
+}

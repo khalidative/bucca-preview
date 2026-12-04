@@ -1,0 +1,98 @@
+/* Milestones: a proportional year axis in the hero, then a horizontal timeline (pinned to vertical scroll on desktop, native swipe elsewhere). */
+.p-miles .ms-hero{padding-bottom:60px}
+.p-miles .ms-hero-t{text-align:center;display:grid;justify-items:center}
+.p-miles .ms-hero-t .crumbs{justify-content:center}
+.p-miles .ms-hero-t .lede{max-width:560px;margin:26px auto 0;color:var(--mute);font-size:19px}
+.p-miles .ms-axis{position:relative;height:190px;margin:70px 30px 0}
+.p-miles .ms-line{position:absolute;left:0;right:0;top:50%;height:1px;background:var(--line)}
+.p-miles .ms-fill{position:absolute;inset:0;background:linear-gradient(90deg,rgba(92,200,255,.15),var(--sky));box-shadow:0 0 18px rgba(92,200,255,.6)}
+.p-miles .ms-ticks i{position:absolute;top:calc(50% - 4px);width:1px;height:8px;background:rgba(234,241,255,.22)}
+.p-miles .ms-m{position:absolute;top:50%;width:0;height:0}
+.p-miles .ms-m::before{content:"";position:absolute;left:-6px;top:-6px;width:12px;height:12px;border-radius:50%;background:var(--night);border:1.5px solid var(--sky);box-shadow:0 0 16px rgba(92,200,255,.7);transition:transform .3s var(--ease)}
+.p-miles .ms-m::after{content:"";position:absolute;left:0;width:1px;height:34px;background:linear-gradient(var(--sky),transparent)}
+.p-miles .ms-m.up::after{bottom:8px;transform:scaleY(-1);transform-origin:bottom}
+.p-miles .ms-m.dn::after{top:8px}
+.p-miles .ms-m b,.p-miles .ms-m span{position:absolute;left:0;translate:-50% 0;white-space:nowrap;text-align:center}
+.p-miles .ms-m b{font-family:var(--serif);font-weight:400;font-size:30px;line-height:1}
+.p-miles .ms-m span{font-size:12.5px;color:var(--dim)}
+.p-miles .ms-m.up b{bottom:60px}.p-miles .ms-m.up span{bottom:44px}
+.p-miles .ms-m.dn b{top:46px}.p-miles .ms-m.dn span{top:80px}
+.p-miles .ms-m:first-of-type b,.p-miles .ms-m:first-of-type span{translate:-14px 0;text-align:left}
+.p-miles .ms-m:last-of-type b,.p-miles .ms-m:last-of-type span{translate:calc(-100% + 14px) 0;text-align:right}
+.p-miles .ms-m:hover::before{transform:scale(1.5)}
+.p-miles .ms-m:hover b{color:var(--sky)}
+.p-miles .ms-ends{display:none}
+
+/* timeline */
+.p-miles .ms-run{position:relative;padding:90px 0 60px}
+.p-miles .ms-run-h{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:46px}
+.p-miles .ms-ctl{display:flex;align-items:center;gap:10px}
+.p-miles .ms-count{color:var(--dim);margin-right:10px}
+.p-miles .ms-ctl button{width:50px;height:50px;border-radius:50%;border:1px solid var(--line);font-size:18px;transition:border-color .3s,background .3s}
+.p-miles .ms-ctl button:hover{border-color:rgba(92,200,255,.5);background:rgba(92,200,255,.08)}
+.p-miles .ms-track{--pad:max(28px,calc((100vw - 1360px) / 2));position:relative;display:flex;gap:22px;padding:30px var(--pad) 26px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:var(--pad);scrollbar-width:none}
+.p-miles .ms-track::-webkit-scrollbar{display:none}
+.p-miles .ms-rail{position:absolute;left:0;top:44px;height:1px;width:var(--tw,100%);background:linear-gradient(90deg,transparent,var(--line) 4%,var(--line) 96%,transparent)}
+.p-miles .ms-tail{flex:0 0 1px}
+.p-miles .ms-c{position:relative;flex:0 0 min(400px,80vw);scroll-snap-align:start;padding:44px 32px 34px;border-radius:24px;border:1px solid var(--line);
+  background:linear-gradient(180deg,rgba(14,26,56,.5),rgba(4,9,22,.5));backdrop-filter:blur(8px);display:flex;flex-direction:column;gap:10px;min-height:400px;transition:border-color .4s,transform .6s var(--ease)}
+.p-miles .ms-c:hover{border-color:rgba(92,200,255,.32)}
+.p-miles .ms-dot{position:absolute;top:8px;left:32px;width:12px;height:12px;border-radius:50%;background:var(--night);border:1.5px solid var(--sky);box-shadow:0 0 16px rgba(92,200,255,.7)}
+.p-miles .ms-tag{color:var(--dim);font-size:11px}
+.p-miles .ms-y{font-family:var(--serif);font-size:96px;line-height:.9;letter-spacing:-.02em;margin:18px 0 6px;background:linear-gradient(180deg,#e3f4ff,#5CC8FF 70%,rgba(0,129,255,.4));-webkit-background-clip:text;background-clip:text;color:transparent}
+.p-miles .ms-c h3{font-family:var(--serif);font-weight:400;font-size:30px;line-height:1.05}
+.p-miles .ms-c p{color:var(--mute);font-size:16px}
+.p-miles .ms-more{margin-top:auto;padding-top:12px;color:var(--sky);font-size:14.5px}
+.p-miles .k-quote{background:radial-gradient(400px 260px at 100% 0%,rgba(0,129,255,.18),transparent 70%),linear-gradient(180deg,rgba(14,26,56,.5),rgba(4,9,22,.5))}
+.p-miles .k-quote p{font-family:var(--serif);font-size:24px;line-height:1.2;color:var(--ink)}
+.p-miles .k-ai{border-color:rgba(65,242,195,.3)}
+.p-miles .k-ai .ms-dot{border-color:var(--mint);box-shadow:0 0 16px rgba(65,242,195,.7)}
+.p-miles .k-start .ms-y{font-size:120px}
+.p-miles .ms-prog{height:2px;background:var(--line);border-radius:2px;margin-top:22px;overflow:hidden}
+.p-miles .ms-prog i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--blue),var(--sky));transform-origin:left;transform:scaleX(.1)}
+/* pinned mode (desktop, motion allowed): the section is tall, the inner frame sticks, the track slides */
+.p-miles .ms-run.pinned{padding:0}
+.p-miles .ms-run.pinned .ms-pin{position:sticky;top:0;height:100vh;padding-top:70px;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+.p-miles .ms-run.pinned .ms-track{overflow:visible;scroll-snap-type:none;will-change:transform}
+
+/* chapters */
+.p-miles .ms-strip{position:relative;height:56px;margin-bottom:26px;border-bottom:1px solid var(--line)}
+.p-miles .ms-strip i{position:absolute;bottom:-2px;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--blue),var(--sky));box-shadow:0 0 14px rgba(92,200,255,.5)}
+.p-miles .ms-strip i.c3{background:linear-gradient(90deg,var(--sky),var(--mint))}
+.p-miles .ms-strip span{position:absolute;top:0;translate:-50% 0;font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--dim);text-transform:uppercase}
+.p-miles .ms-strip span:first-of-type{translate:0 0}.p-miles .ms-strip span:last-of-type{translate:-100% 0}
+.p-miles .ms-bars{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.p-miles .ms-bar{position:relative;padding:28px 26px 26px;border-radius:20px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(14,26,56,.5),rgba(4,9,22,.5))}
+.p-miles .ms-bar span{color:var(--sky);font-size:11px}
+.p-miles .ms-bar h3{font-family:var(--serif);font-weight:400;font-size:32px;line-height:1.05;margin:10px 0}
+.p-miles .ms-bar p{color:var(--mute);font-size:15.5px}
+.p-miles .ms-bar.b3 span{color:var(--mint)}
+
+/* changed / did not */
+.p-miles .ms-same-g{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line);border-radius:28px;overflow:hidden}
+.p-miles .ms-col{padding:46px 44px;background:rgba(4,9,22,.35)}
+.p-miles .ms-col.keep{border-left:1px solid var(--line);background:linear-gradient(180deg,rgba(0,129,255,.1),rgba(4,9,22,.35))}
+.p-miles .ms-col ul{list-style:none;display:grid;gap:22px;margin-top:10px}
+.p-miles .ms-col li{font-family:var(--serif);font-size:27px;line-height:1.2;color:var(--mute)}
+.p-miles .ms-col li b{font-weight:400;color:var(--ink)}
+.p-miles .ms-col a{color:var(--sky)}
+
+@media (max-width:899px){
+  .p-miles .ms-axis{margin:50px 0 0;height:150px}
+  .p-miles .ms-m span{display:none}
+  .p-miles .ms-m b{font-size:17px}
+  .p-miles .ms-m.up b{bottom:46px}.p-miles .ms-m.dn b{top:46px}
+  .p-miles .ms-m:first-of-type b,.p-miles .ms-m:last-of-type b{translate:-50% 0;text-align:center}
+  .p-miles .ms-m:first-of-type b{translate:-6px 0}
+  .p-miles .ms-m:last-of-type b{translate:calc(-100% + 6px) 0}
+  .p-miles .ms-run-h{flex-direction:column;align-items:flex-start}
+  .p-miles .ms-track{--pad:20px}
+  .p-miles .ms-c{min-height:360px;padding:40px 24px 28px}
+  .p-miles .ms-y{font-size:76px}.p-miles .k-start .ms-y{font-size:88px}
+  .p-miles .ms-bars{grid-template-columns:1fr}
+  .p-miles .ms-strip span:nth-of-type(2){display:none}
+  .p-miles .ms-same-g{grid-template-columns:1fr}
+  .p-miles .ms-col{padding:32px 24px}
+  .p-miles .ms-col.keep{border-left:0;border-top:1px solid var(--line)}
+  .p-miles .ms-col li{font-size:23px}
+}

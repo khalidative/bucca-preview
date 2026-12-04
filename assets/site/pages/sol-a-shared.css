@@ -1,0 +1,46 @@
+/* Shared by solutions.html, fleet-management.html, erp.html, point-of-sale.html (scoped to their body classes). */
+:is(.p-sols,.p-fleet,.p-erp,.p-pos) .sa-hero{display:block;min-height:0;padding:170px 0 90px;overflow:visible}
+:is(.p-sols,.p-fleet,.p-erp,.p-pos) .sa-h1{font-family:var(--serif);font-weight:400;font-size:clamp(50px,6.6vw,112px);line-height:.94;letter-spacing:-.015em}
+:is(.p-sols,.p-fleet,.p-erp,.p-pos) .sa-h1 .ln{display:block;overflow:hidden;padding-bottom:.07em}
+:is(.p-sols,.p-fleet,.p-erp,.p-pos) .sa-h1 .ln > span{display:block;transform:translateY(105%);animation:lnup 1.3s var(--ease) forwards}
+:is(.p-sols,.p-fleet,.p-erp,.p-pos) .sa-h1 .ln:nth-child(2) > span{animation-delay:.1s}
+:is(.p-sols,.p-fleet,.p-erp,.p-pos) .hero .lede{max-width:560px}
+:is(.p-sols,.p-fleet,.p-erp,.p-pos) [id]{scroll-margin-top:110px}
+
+/* glass panel used by the mock visuals */
+:is(.p-sols,.p-fleet,.p-erp,.p-pos) .sa-glass{border:1px solid var(--line);border-radius:24px;background:linear-gradient(180deg,rgba(14,26,56,.5),rgba(4,9,22,.5));backdrop-filter:blur(8px)}
+
+/* inline text link */
+:is(.p-sols,.p-fleet,.p-erp,.p-pos) .sa-link{display:inline-flex;align-items:center;gap:8px;color:var(--sky);font-size:15.5px;border-bottom:1px solid rgba(92,200,255,.3);padding-bottom:3px;transition:border-color .3s,color .3s}
+:is(.p-sols,.p-fleet,.p-erp,.p-pos) .sa-link:hover{color:var(--ink);border-color:var(--ink)}
+
+/* tick list */
+:is(.p-sols,.p-fleet,.p-erp,.p-pos) .sa-ticks{list-style:none;display:grid;gap:10px;margin:26px 0 30px}
+:is(.p-sols,.p-fleet,.p-erp,.p-pos) .sa-ticks li{position:relative;padding-left:26px;color:var(--mute)}
+:is(.p-sols,.p-fleet,.p-erp,.p-pos) .sa-ticks li::before{content:"";position:absolute;left:2px;top:.62em;width:10px;height:10px;border-radius:50%;border:1.5px solid var(--sky);box-shadow:0 0 10px rgba(92,200,255,.5)}
+
+/* page ending: subject-specific next step + related systems */
+:is(.p-sols,.p-fleet,.p-erp,.p-pos) .sa-end{padding:110px 0 70px}
+:is(.p-sols,.p-fleet,.p-erp,.p-pos) .sa-end-in{display:grid;grid-template-columns:1.15fr 1fr;gap:60px;padding:56px;border-radius:32px;border:1px solid rgba(92,200,255,.18);
+  background:radial-gradient(600px 300px at 0% 0%,rgba(0,129,255,.16),transparent 70%),linear-gradient(180deg,rgba(14,26,56,.5),rgba(4,9,22,.45))}
+:is(.p-sols,.p-fleet,.p-erp,.p-pos) .sa-end-l .h2{font-size:clamp(40px,4.6vw,70px)}
+:is(.p-sols,.p-fleet,.p-erp,.p-pos) .sa-end-l p{color:var(--mute);margin-top:22px;max-width:520px}
+:is(.p-sols,.p-fleet,.p-erp,.p-pos) .sa-end-b{margin-top:30px}
+:is(.p-sols,.p-fleet,.p-erp,.p-pos) .sa-end-h{color:var(--dim);margin-bottom:10px}
+:is(.p-sols,.p-fleet,.p-erp,.p-pos) .sa-rel-a{display:grid;grid-template-columns:42px 1fr auto;gap:4px 12px;align-items:baseline;padding:18px 0;border-top:1px solid var(--line);transition:background .3s}
+:is(.p-sols,.p-fleet,.p-erp,.p-pos) .sa-rel-a .mono{color:var(--sky);font-size:11.5px}
+:is(.p-sols,.p-fleet,.p-erp,.p-pos) .sa-rel-a b{font-family:var(--serif);font-weight:400;font-size:26px;line-height:1.1}
+:is(.p-sols,.p-fleet,.p-erp,.p-pos) .sa-rel-a em{grid-column:2;font-style:normal;color:var(--dim);font-size:14.5px}
+:is(.p-sols,.p-fleet,.p-erp,.p-pos) .sa-rel-a::after{content:"→";grid-column:3;grid-row:1;color:var(--sky);transition:transform .4s var(--ease)}
+:is(.p-sols,.p-fleet,.p-erp,.p-pos) .sa-rel-a:hover b{color:var(--sky)}
+:is(.p-sols,.p-fleet,.p-erp,.p-pos) .sa-rel-a:hover::after{transform:translateX(5px)}
+
+@media (max-width:899px){
+  :is(.p-sols,.p-fleet,.p-erp,.p-pos) .sa-hero{padding:120px 0 60px}
+  :is(.p-sols,.p-fleet,.p-erp,.p-pos) .sa-end{padding:70px 0 40px}
+  :is(.p-sols,.p-fleet,.p-erp,.p-pos) .sa-end-in{grid-template-columns:1fr;gap:36px;padding:30px 22px;border-radius:24px}
+  :is(.p-sols,.p-fleet,.p-erp,.p-pos) .sa-rel-a b{font-size:22px}
+}
+@media (prefers-reduced-motion:reduce){
+  :is(.p-sols,.p-fleet,.p-erp,.p-pos) .sa-h1 .ln > span{animation:none;transform:none}
+}

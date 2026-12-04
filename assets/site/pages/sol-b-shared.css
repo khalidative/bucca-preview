@@ -1,0 +1,42 @@
+/* Solutions group B (HR, school, hospital, production): shared primitives. Scoped to the four page body classes. */
+:is(.p-hr,.p-school,.p-hosp,.p-prod) .sb-hero{min-height:0;display:block;padding:168px 0 96px}
+:is(.p-hr,.p-school,.p-hosp,.p-prod) .sb-hero h1{max-width:none}
+:is(.p-hr,.p-school,.p-hosp,.p-prod) .sb-glass{position:relative;border-radius:22px;border:1px solid var(--line);
+  background:linear-gradient(180deg,rgba(14,26,56,.5),rgba(4,9,22,.5));backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%);
+  box-shadow:0 40px 90px -50px rgba(0,129,255,.55),inset 0 1px 0 rgba(255,255,255,.06)}
+:is(.p-hr,.p-school,.p-hosp,.p-prod) .sb-bar{display:flex;align-items:center;gap:7px;padding:14px 18px;border-bottom:1px solid var(--line)}
+:is(.p-hr,.p-school,.p-hosp,.p-prod) .sb-bar i{width:9px;height:9px;border-radius:50%;background:rgba(234,241,255,.13)}
+:is(.p-hr,.p-school,.p-hosp,.p-prod) .sb-bar span{margin-left:10px;color:var(--dim);font-size:11px}
+:is(.p-hr,.p-school,.p-hosp,.p-prod) .sb-p{color:var(--mute);margin-top:22px;max-width:520px}
+:is(.p-hr,.p-school,.p-hosp,.p-prod) .sb-link{color:var(--sky);border-bottom:1px solid rgba(92,200,255,.3);transition:border-color .3s}
+:is(.p-hr,.p-school,.p-hosp,.p-prod) .sb-link:hover{border-color:var(--sky)}
+:is(.p-hr,.p-school,.p-hosp,.p-prod) .sb-list{list-style:none;margin:30px 0 26px;border-top:1px solid var(--line);counter-reset:l}
+:is(.p-hr,.p-school,.p-hosp,.p-prod) .sb-list li{display:grid;grid-template-columns:44px 1fr;gap:2px 10px;padding:18px 0;border-bottom:1px solid var(--line);counter-increment:l}
+:is(.p-hr,.p-school,.p-hosp,.p-prod) .sb-list li::before{content:"0" counter(l);grid-row:span 2;font-family:var(--mono);font-size:12px;letter-spacing:.12em;color:var(--sky);padding-top:5px}
+:is(.p-hr,.p-school,.p-hosp,.p-prod) .sb-list b{font-weight:500;font-size:18px}
+:is(.p-hr,.p-school,.p-hosp,.p-prod) .sb-list span{color:var(--mute);font-size:15.5px}
+:is(.p-hr,.p-school,.p-hosp,.p-prod) .sb-pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+:is(.p-hr,.p-school,.p-hosp,.p-prod) .sb-pills a{display:inline-flex;gap:9px;align-items:center;font-size:14.5px;padding:10px 16px;border-radius:999px;border:1px solid var(--line);color:var(--ink);background:rgba(2,6,15,.35);transition:border-color .3s,background .3s}
+:is(.p-hr,.p-school,.p-hosp,.p-prod) .sb-pills a::after{content:"→";color:var(--sky)}
+:is(.p-hr,.p-school,.p-hosp,.p-prod) .sb-pills a:hover{border-color:rgba(92,200,255,.45);background:rgba(92,200,255,.07)}
+
+/* ending: tailored CTA + related systems */
+:is(.p-hr,.p-school,.p-hosp,.p-prod) .sb-end-g{display:grid;grid-template-columns:1.15fr 1fr;gap:80px;align-items:start}
+:is(.p-hr,.p-school,.p-hosp,.p-prod) .sb-end .h2{font-size:clamp(44px,5.6vw,92px)}
+:is(.p-hr,.p-school,.p-hosp,.p-prod) .sb-end-p{color:var(--mute);margin-top:24px;max-width:540px}
+:is(.p-hr,.p-school,.p-hosp,.p-prod) .sb-end-c{margin-top:34px}
+:is(.p-hr,.p-school,.p-hosp,.p-prod) .sb-rel{border-top:1px solid var(--line)}
+:is(.p-hr,.p-school,.p-hosp,.p-prod) .sb-rel-k{color:var(--dim);padding:18px 0 8px}
+:is(.p-hr,.p-school,.p-hosp,.p-prod) .sb-rel-a{display:grid;grid-template-columns:1fr auto;gap:2px 20px;padding:20px 0;border-bottom:1px solid var(--line);transition:padding .5s var(--ease)}
+:is(.p-hr,.p-school,.p-hosp,.p-prod) .sb-rel-a b{font-family:var(--serif);font-weight:400;font-size:28px;line-height:1.1}
+:is(.p-hr,.p-school,.p-hosp,.p-prod) .sb-rel-a span{grid-column:1;color:var(--mute);font-size:15px}
+:is(.p-hr,.p-school,.p-hosp,.p-prod) .sb-rel-a::after{content:"→";grid-row:1/span 2;grid-column:2;align-self:center;color:var(--sky);transition:transform .4s var(--ease)}
+:is(.p-hr,.p-school,.p-hosp,.p-prod) .sb-rel-a:hover{padding-left:10px}
+:is(.p-hr,.p-school,.p-hosp,.p-prod) .sb-rel-a:hover::after{transform:translateX(5px)}
+:is(.p-hr,.p-school,.p-hosp,.p-prod) .sb-rel-a:hover b{color:var(--sky)}
+
+@media (max-width:899px){
+  :is(.p-hr,.p-school,.p-hosp,.p-prod) .sb-hero{padding:130px 0 70px}
+  :is(.p-hr,.p-school,.p-hosp,.p-prod) .sb-end-g{grid-template-columns:1fr;gap:44px}
+  :is(.p-hr,.p-school,.p-hosp,.p-prod) .sb-rel-a b{font-size:24px}
+}

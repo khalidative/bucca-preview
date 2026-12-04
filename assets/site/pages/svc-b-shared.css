@@ -1,0 +1,41 @@
+/* Shared by iot, consulting, ux-design, implementation, industries (services group B). Scoped by body classes. */
+:is(.p-iot,.p-consult,.p-ux,.p-impl,.p-ind) .sb-hero{min-height:0;display:block;padding:170px 0 90px}
+:is(.p-iot,.p-consult,.p-ux,.p-impl,.p-ind) .sb-h1{font-family:var(--serif);font-weight:400;line-height:.92;letter-spacing:-.015em;font-size:clamp(50px,6.6vw,112px)}
+:is(.p-iot,.p-consult,.p-ux,.p-impl,.p-ind) .hero .lede{margin-top:26px}
+:is(.p-iot,.p-consult,.p-ux,.p-impl,.p-ind) .serif{font-family:var(--serif)}
+.sb-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
+.sb-chips span{font-size:12.5px;padding:5px 11px;border-radius:999px;border:1px solid var(--line);color:var(--mute);background:rgba(2,6,15,.35)}
+.sb-link{display:inline-flex;gap:8px;align-items:center;color:var(--sky);font-size:15px;margin-top:22px}
+.sb-link::after{content:"→";transition:transform .4s var(--ease)}
+.sb-link:hover::after{transform:translateX(4px)}
+:is(.p-iot,.p-consult,.p-ux,.p-impl,.p-ind) .illus{z-index:6}
+
+/* page ending: subject-specific next step */
+.sb-next{padding:110px 0 70px}
+.sb-next-in{display:grid;grid-template-columns:1.35fr 1fr;gap:0;border:1px solid rgba(92,200,255,.22);border-radius:30px;overflow:hidden;
+  background:radial-gradient(600px 300px at 0% 0%,rgba(0,129,255,.16),transparent 70%),linear-gradient(180deg,rgba(14,26,56,.5),rgba(4,9,22,.5));backdrop-filter:blur(6px)}
+.sb-next-l{padding:56px 54px}
+.sb-next-l .h2{font-size:clamp(38px,4.4vw,68px);max-width:14ch}
+.sb-next-l p{color:var(--mute);margin:22px 0 30px;max-width:500px}
+.sb-next-r{display:flex;flex-direction:column;border-left:1px solid var(--line);padding:30px 0}
+.sb-next-r > span{color:var(--dim);padding:0 34px 14px}
+.sb-next-r a{display:flex;flex-direction:column;gap:3px;padding:18px 34px;border-top:1px solid var(--line);position:relative;transition:background .35s}
+.sb-next-r a:last-child{border-bottom:1px solid var(--line)}
+.sb-next-r a span{font-family:var(--serif);font-size:26px;line-height:1.1}
+.sb-next-r a em{font-style:normal;color:var(--dim);font-size:11px}
+.sb-next-r a::after{content:"→";position:absolute;right:30px;top:50%;translate:0 -50%;color:var(--sky);transition:transform .4s var(--ease)}
+.sb-next-r a:hover{background:rgba(92,200,255,.06)}
+.sb-next-r a:hover::after{transform:translateX(5px)}
+
+@media (max-width:899px){
+  :is(.p-iot,.p-consult,.p-ux,.p-impl,.p-ind) .sb-hero{padding:120px 0 60px}
+  :is(.p-iot,.p-consult,.p-ux,.p-impl,.p-ind) .sb-h1{font-size:clamp(44px,12vw,72px)}
+  .sb-next{padding:70px 0 40px}
+  .sb-next-in{grid-template-columns:1fr}
+  .sb-next-l{padding:36px 26px}
+  .sb-next-r{border-left:0;border-top:1px solid var(--line);padding:22px 0 0}
+  .sb-next-r > span{padding:0 26px 12px}
+  .sb-next-r a{padding:16px 50px 16px 26px}
+  .sb-next-r a span{font-size:22px}
+  .sb-next-r a::after{right:22px}
+}

@@ -1,0 +1,36 @@
+/* Company group (about, milestones, work, cases, PADP, technology): shared pieces only. Page layouts live in each page's own file. */
+.co-hero{min-height:0;display:block;padding:170px 0 100px;overflow:visible}
+.co-hero .wrap{position:relative}
+.co-h1{font-family:var(--serif);font-weight:400;font-size:clamp(54px,7.4vw,124px);line-height:.92;letter-spacing:-.015em}
+.co-hero .co-h1{max-width:none}
+.co-hero .ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}
+.co-panel{position:relative;border:1px solid var(--line);border-radius:22px;background:linear-gradient(180deg,rgba(14,26,56,.5),rgba(4,9,22,.55));backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 40px 90px -40px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.05)}
+.p-about .sec + .sec,.p-miles .sec + .sec,.p-work .sec + .sec,.p-cpadp .sec + .sec,.p-cfleet .sec + .sec,.p-ccity .sec + .sec,.p-padp .sec + .sec,.p-tech .sec + .sec{border-top:0}
+
+/* subject-specific ending */
+.co-end{padding:110px 0 70px}
+.co-end-in{display:grid;grid-template-columns:1.25fr 1fr;gap:60px;align-items:end;padding:56px;border-radius:32px;border:1px solid rgba(92,200,255,.18);
+  background:radial-gradient(700px 300px at 0% 0%,rgba(0,129,255,.16),transparent 70%),linear-gradient(180deg,rgba(14,26,56,.45),rgba(4,9,22,.5));backdrop-filter:blur(10px)}
+.co-end-l .h2{font-size:clamp(38px,4.4vw,68px)}
+.co-end-l p{color:var(--mute);margin:22px 0 30px;max-width:520px}
+.co-end-r{display:grid;border-top:1px solid var(--line)}
+.co-end-r a{display:grid;grid-template-columns:110px 1fr auto;gap:14px;align-items:center;padding:18px 4px;border-bottom:1px solid var(--line);transition:background .35s,padding .35s var(--ease)}
+.co-end-r a::after{content:"→";color:var(--sky);transition:transform .4s var(--ease)}
+.co-end-r a:hover{background:linear-gradient(90deg,rgba(92,200,255,.07),transparent);padding-left:12px}
+.co-end-r a:hover::after{transform:translateX(4px)}
+.co-end-r span{color:var(--dim);font-size:11px}
+.co-end-r b{font-weight:500;font-size:17px}
+
+@media (max-width:899px){
+  .co-hero{padding:128px 0 64px}
+  .co-h1{font-size:clamp(46px,12.5vw,80px)}
+  .co-end{padding:70px 0 40px}
+  .co-end-in{grid-template-columns:1fr;gap:34px;padding:32px 24px;border-radius:24px}
+  .co-end-r a{grid-template-columns:1fr auto;gap:4px 12px}
+  .co-end-r span{grid-column:1}
+  .co-end-r b{grid-column:1}
+  .co-end-r a::after{grid-column:2;grid-row:1 / span 2}
+}
+/* animations are paused until their element is on screen (class .on set by co-shared.js) */
+.co-anim:not(.on),.co-anim:not(.on) *{animation-play-state:paused!important}
+@media (prefers-reduced-motion:reduce){ .co-anim,.co-anim *{animation:none!important;transition:none!important} }

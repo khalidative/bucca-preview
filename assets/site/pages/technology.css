@@ -1,0 +1,73 @@
+/* Technology: an exploded isometric stack in the hero, then the layered stack map with cross-cutting rails, our own tools, and where AI fits. */
+.p-tech .tc-hero{padding-bottom:40px}
+.p-tech .tc-hero-g{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.p-tech .tc-hero-t .lede{margin-top:28px;color:var(--mute);font-size:19px;max-width:520px}
+.p-tech .tc-iso{position:relative;height:600px;perspective:1800px;display:grid;place-items:center}
+.p-tech .tc-stack{position:relative;width:300px;height:300px;transform-style:preserve-3d;transform:rotateX(58deg) rotateZ(-42deg);margin-top:40px}
+.p-tech .tc-l{position:absolute;inset:0;transform-style:preserve-3d;transform:translateZ(calc((2 - var(--i)) * 72px));animation:tcx 6s var(--ease) infinite alternate;animation-delay:calc(var(--i) * -.3s)}
+@keyframes tcx{from{transform:translateZ(calc((2 - var(--i)) * 52px))}to{transform:translateZ(calc((2 - var(--i)) * 80px))}}
+.p-tech .tc-pl{position:absolute;inset:0;border-radius:22px;border:1px solid rgba(92,200,255,.45);background:linear-gradient(135deg,rgba(92,200,255,.2),rgba(0,129,255,.06) 60%,rgba(2,6,15,.4));
+  box-shadow:0 0 50px -10px rgba(0,129,255,.45),inset 0 0 40px rgba(92,200,255,.08);display:flex;flex-direction:column;justify-content:flex-end;padding:22px;
+  background-image:linear-gradient(135deg,rgba(92,200,255,.2),rgba(0,129,255,.06) 60%,rgba(2,6,15,.4)),radial-gradient(circle,rgba(92,200,255,.35) 1px,transparent 1.5px);background-size:auto,20px 20px}
+.p-tech .tc-l:nth-child(1) .tc-pl{border-color:rgba(191,230,255,.7);background-color:rgba(92,200,255,.08)}
+.p-tech .tc-l:nth-child(5) .tc-pl{border-color:rgba(0,129,255,.5)}
+.p-tech .tc-pl .mono{color:var(--ink);font-size:15px}
+.p-tech .tc-pl small{color:var(--mute);font-size:12px;margin-top:4px}
+
+/* stack map */
+.p-tech .tc-grid{display:grid;grid-template-columns:1fr 320px;gap:16px;align-items:stretch}
+.p-tech .tc-layers{display:grid;gap:10px}
+.p-tech .tc-row{display:grid;grid-template-columns:250px 1fr;gap:24px;align-items:center;padding:22px 24px;border-radius:18px;border:1px solid var(--line);background:linear-gradient(90deg,rgba(14,26,56,.5),rgba(4,9,22,.35));transition:border-color .4s,background .4s}
+.p-tech .tc-row:hover{border-color:rgba(92,200,255,.35);background:linear-gradient(90deg,rgba(0,129,255,.14),rgba(4,9,22,.35))}
+.p-tech .tc-rh .mono{color:var(--sky);font-size:11px}
+.p-tech .tc-rh h3{font-family:var(--serif);font-weight:400;font-size:28px;line-height:1.05;margin:4px 0 2px}
+.p-tech .tc-rh small{color:var(--dim);font-size:13.5px}
+.p-tech .tc-chips{display:flex;flex-wrap:wrap;gap:8px}
+.p-tech .tc-chips span{font-size:14.5px;padding:8px 14px;border-radius:10px;border:1px solid rgba(92,200,255,.18);background:rgba(2,6,15,.5);color:var(--ink);font-family:var(--mono);font-size:12.5px;letter-spacing:.02em}
+.p-tech .tc-rails{display:grid;gap:10px;grid-template-rows:1.5fr 1fr 1fr}
+.p-tech .tc-rail{position:relative;padding:24px;border-radius:18px;border:1px solid rgba(92,200,255,.25);background:repeating-linear-gradient(180deg,rgba(92,200,255,.04) 0 1px,transparent 1px 14px),rgba(4,9,22,.4);display:flex;flex-direction:column;gap:10px}
+.p-tech .tc-rail::before{content:"";position:absolute;left:-9px;top:20%;bottom:20%;width:2px;border-radius:2px;background:linear-gradient(180deg,transparent,var(--sky),transparent)}
+.p-tech .tc-rail .mono{color:var(--dim);font-size:10px}
+.p-tech .tc-rail h3{font-family:var(--serif);font-weight:400;font-size:28px;line-height:1.05}
+.p-tech .r-ai{border-color:rgba(92,200,255,.45);background:radial-gradient(300px 200px at 100% 0,rgba(0,129,255,.22),transparent 70%),rgba(4,9,22,.4)}
+.p-tech .r-ai .tc-chips span:first-child{border-color:var(--sky);color:var(--sky)}
+
+/* our own */
+.p-tech .tc-own-g{display:grid;grid-template-columns:.9fr 1.1fr;gap:80px;align-items:start}
+.p-tech .tc-own-h p{color:var(--mute);margin-top:24px;max-width:440px}
+.p-tech .tc-own-l{list-style:none;display:grid;gap:14px}
+.p-tech .tc-own-l li{display:grid;grid-template-columns:64px 1fr;gap:18px;padding:30px;border-radius:22px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(14,26,56,.45),rgba(4,9,22,.45))}
+.p-tech .tc-own-l li:first-child{border-color:rgba(92,200,255,.35);background:radial-gradient(400px 220px at 100% 0,rgba(0,129,255,.2),transparent 70%),linear-gradient(180deg,rgba(14,26,56,.5),rgba(4,9,22,.5))}
+.p-tech .tc-own-l .mono{display:grid;place-items:center;width:48px;height:48px;border-radius:14px;border:1px solid rgba(92,200,255,.4);color:var(--sky)}
+.p-tech .tc-own-l h3{font-family:var(--serif);font-weight:400;font-size:32px;line-height:1.05;margin-bottom:8px}
+.p-tech .tc-own-l p{color:var(--mute)}
+.p-tech .tc-own-l a{display:inline-block;margin-top:12px;color:var(--sky);font-size:15px}
+
+/* AI */
+.p-tech .tc-ai-in{display:grid;grid-template-columns:1.1fr 1fr;gap:70px;align-items:end;padding:56px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.p-tech .tc-ai-big{font-family:var(--serif);font-size:clamp(56px,7vw,116px);line-height:.92;letter-spacing:-.015em}
+.p-tech .tc-ai-r p{color:var(--mute);font-size:18px}
+.p-tech .tc-ai-links{display:flex;flex-wrap:wrap;gap:20px;margin-top:22px}
+.p-tech .tc-ai-links a{color:var(--sky)}
+.p-tech .tc-tm{margin-top:30px;color:var(--dim);text-transform:none;letter-spacing:.04em;font-size:12px}
+
+@media (max-width:1100px){
+  .p-tech .tc-grid{grid-template-columns:1fr}
+  .p-tech .tc-rails{grid-template-columns:repeat(3,1fr);grid-template-rows:none}
+  .p-tech .tc-rail::before{display:none}
+}
+@media (max-width:899px){
+  .p-tech .tc-hero-g{grid-template-columns:1fr;gap:0}
+  .p-tech .tc-iso{height:440px;perspective:1200px}
+  .p-tech .tc-stack{width:210px;height:210px;margin-top:20px}
+  .p-tech .tc-l{transform:translateZ(calc((2 - var(--i)) * 56px))}
+  @keyframes tcx{from{transform:translateZ(calc((2 - var(--i)) * 42px))}to{transform:translateZ(calc((2 - var(--i)) * 60px))}}
+  .p-tech .tc-pl{padding:14px}
+  .p-tech .tc-pl .mono{font-size:12px}
+  .p-tech .tc-pl small{font-size:10px}
+  .p-tech .tc-row{grid-template-columns:1fr;gap:14px;padding:20px}
+  .p-tech .tc-rails{grid-template-columns:1fr}
+  .p-tech .tc-own-g{grid-template-columns:1fr;gap:34px}
+  .p-tech .tc-own-l li{grid-template-columns:1fr;padding:24px}
+  .p-tech .tc-ai-in{grid-template-columns:1fr;gap:24px;padding:40px 0}
+}
