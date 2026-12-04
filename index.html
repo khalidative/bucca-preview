@@ -1914,7 +1914,7 @@ function screen(name, stage, invert, layout){
       vec3 hue(vec3 c, float a){ const vec3 k = vec3(.57735); float ca = cos(a); return c * ca + cross(k, c) * sin(a) + k * dot(k, c) * (1. - ca); }
       float sdR(vec2 p, vec2 b, float r){ vec2 q = abs(p) - b + r; return length(max(q, 0.)) + min(max(q.x, q.y), 0.) - r; }
       void main(){ vec2 p = (vUv - .5) * vec2(uA, 1.); float d = sdR(p, vec2(uA * .5, .5), .06);
-        vec3 c = texture2D(map, vUv).rgb; if (uInv > .5){ c = hue(1. - c, 3.14159); c = vec3(.025, .05, .12) + c * 1.15; c *= mix(.9, 1.05, uM); } else c = pow(c, vec3(mix(1.25, 1., uM))) * mix(.34 + uH * .1, .95, uM);
+        vec3 c = texture2D(map, vUv).rgb; if (uInv > .5){ c = hue(1. - c, 3.14159); c = vec3(.025, .05, .12) + c * 1.15; c *= mix(.9, 1.05, uM); } else c = pow(c, vec3(mix(1.25, 1.15, uM))) * mix(.34 + uH * .1, .5, uM);   // phones: the film sits close to the camera, so keep it under the bloom threshold
         float inside = smoothstep(0., -.004, d), rim = smoothstep(.014, 0., abs(d));
         gl_FragColor = vec4(c * inside + vec3(.36, .78, 1.) * rim * (.8 + uH * 1.4), (inside + rim * .5) * uO); }` });
   const mesh = new THREE.Mesh(new THREE.PlaneGeometry(w, h), m); mesh.renderOrder = 10; scene.add(mesh);
